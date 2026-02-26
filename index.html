@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Morph Particles</title>
+    <!-- MediaPipe Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <!-- Fullscreen canvas for particles -->
+    <canvas id="canvas"></canvas>
+
+    <!-- Webcam preview (bottom left) -->
+    <div class="webcam-container">
+      <video id="webcam" playsinline></video>
+      <canvas id="output_canvas"></canvas>
+    </div>
+
+    <!-- UI Overlays -->
+    <div class="ui-layer">
+      <div id="gesture-label">GESTURE: AUTO</div>
+      <div class="controls">
+        <label>
+          <input type="checkbox" id="hand-control-toggle" checked>
+          Hand Control
+        </label>
+        <div id="confidence-bar-bg">
+            <div id="confidence-bar-fill"></div>
+        </div>
+      </div>
+      <div class="instructions">
+        Hand Signs:<br/>
+        🖐️ Palm -> LOVE<br/>
+        ✌️ Peace -> GALAXY<br/>
+        ✊ Fist -> BLOB<br/>
+        👍 Thumb -> SPIRAL<br/>
+        👌 OK -> RING<br/>
+        (or Keys 1-5, 0=Auto)
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
